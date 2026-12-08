@@ -10,10 +10,11 @@ MS Launchpad 是公司内部小程序（工具）的总入口：按需下载各�
 到 [Releases](https://github.com/WangYiTao0/ms-launchpad-app/releases/latest) 下载最新版
 （文件名带版本号，下面用 `vX.Y.Z` 代替）：
 
-- **`MSLaunchpad-vX.Y.Z-win-Portable.zip`** —— 免安装版（推荐）。解压到自己可写的目录
-  （桌面或 D 盘下的固定文件夹，别放下载文件夹，也别放 `C:\Program Files`），
-  双击根目录的 **`MS Launchpad.exe`**。
-- **`MSLaunchpad-vX.Y.Z-win-Setup.exe`** —— 安装版，双击安装，带开始菜单快捷方式。
+- **`MSLaunchpad-vX.Y.Z-win-Setup.exe`** —— **一键安装版（推荐）**。免管理员权限，双击安装，
+  自动创建桌面和开始菜单快捷方式，不用手动找解压目录，后续原地自动更新。
+- **`MSLaunchpad-vX.Y.Z-win-Portable.zip`** —— 免安装版（备选，适合不便运行安装包的场景）。
+  解压到自己可写的固定文件夹（别放下载文件夹，也别放 `C:\Program Files`，**解压后请勿随意挪动目录**，
+  否则开机自启会失效），双击根目录的 **`MS Launchpad.exe`**。
 
 两种都会自动检查并原地更新，不用手动重下。
 
@@ -23,8 +24,10 @@ Portable 版根目录里还有 `Update.exe`（更新器，程序自己用，不�
 
 几件常被问到的事：
 
-- **点窗口的 X 不会退出**，只是收进右下角托盘。真正退出走托盘图标右键菜单的「退出」。
-- **开机自启**默认关闭，在托盘右键菜单里勾选；它记的是当前解压位置，挪了文件夹要重新勾一次。
+- **点窗口的 X 不会退出**，只是收进右下角托盘。右键托盘图标可快速打开主界面、直启收藏的工具、
+  进入定时任务页，或点击 **「退出」** 真正关闭程序。
+- **开机自启与手动检查更新**都在主界面左侧 **「设置」** 页里：在「常规」中开启「开机自启」（默认关闭；
+  若使用 Portable 版，挪动目录后需重新开关一次），在「关于」中点击「检查 Launchpad 更新」或「打包日志」。
 - 下载过的工具和收藏存在 `%LocalAppData%\MSLaunchpadData`，换位置或重新解压都不会丢。
 - 杀毒软件或 Windows 提示「可能存在风险」：这是内部工具没有购买代码签名证书导致的，
   请联系维护者或 IT 加白名单，别自己硬跑。只用本页 Releases 或维护者直接发的 zip。
@@ -44,12 +47,14 @@ Portable 版根目录里还有 `Update.exe`（更新器，程序自己用，不�
 自动更新，更新被管死或一直没被触发过的机器（典型：公司管着的业务机）就会缺它。
 已实测一例：装上该证书后下载即恢复（2026-09）。
 
-修法（二选一，都不用管理员权限，只装到当前用户）：
+修法（推荐优先用程序内置一键修复，都不用管理员权限，只装到当前用户）：
 
-1. 命令行：下载 [Sectigo-Public-Server-Authentication-Root-E46.pem](certs/Sectigo-Public-Server-Authentication-Root-E46.pem)，
+1. **程序内一键修复（推荐）**：打开 MS Launchpad，点左侧 **「设置」→「关于」→「修复 HTTPS 证书」**，
+   按 Windows 弹出的「安全性警告」点 **「是」** 即可自动完成修复并验证连接。
+2. 命令行备选：下载 [Sectigo-Public-Server-Authentication-Root-E46.pem](certs/Sectigo-Public-Server-Authentication-Root-E46.pem)，
    打开 cmd 进入下载目录，执行 `certutil -addstore -user Root Sectigo-Public-Server-Authentication-Root-E46.pem`；
    中途 Windows 弹「安全性警告」点「是」。
-2. 图形界面：把上面的文件后缀改成 `.cer` 后双击 → 「安装证书」→ 「当前用户」→
+3. 图形界面备选：把上面的文件后缀改成 `.cer` 后双击 → 「安装证书」→ 「当前用户」→
    「将所有的证书都放入下列存储」→ 「受信任的根证书颁发机构」→ 完成。
 
 装完重启 MS Launchpad，在下载失败处点「重试」验证。
